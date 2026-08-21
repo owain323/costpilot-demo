@@ -11,8 +11,10 @@ import os
 from anthropic import Anthropic
 from openai import OpenAI
 
-openai_client = OpenAI()
-anthropic_client = Anthropic()
+# Placeholder keys: the unit tests mock every LLM call, so no real credentials
+# are needed to run the test suite.
+openai_client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", "demo-key"))
+anthropic_client = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY", "demo-key"))
 
 # Not a real product. Used as a demo target for https://github.com/owain323/costpilot
 
