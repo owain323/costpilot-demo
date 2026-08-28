@@ -11,7 +11,7 @@ MODEL_NAME = "gpt-4o"
 def classify(text: str) -> str:
     """Direct OpenAI SDK call (constant model)."""
     resp = client.chat.completions.create(
-        model="gpt-4o",
+        model="gpt-4o-mini",
         messages=[{"role": "user", "content": text}],
         max_tokens=100,
     )
