@@ -11,9 +11,7 @@ The mix is deliberate:
 - `draft_reply` loads its model from `REPLY_MODEL` at deploy time, defaulting
   to a model CostPilot cannot price
 
-Running CostPilot against this repo proposes downgrades for the three priced
-calls (about 94% cheaper for the gpt-4o calls, about 73% for the claude call)
-and leaves `draft_reply` untouched, because unknown pricing is never guessed.
+Running CostPilot against this repo prices the three calls and proposes downgrades where the evidence holds: about 94% lower modeled cost for the gpt-4o calls, about 73% for the claude call. The agent then reviews each proposal and may keep a call instead; different runs can reach different verdicts, and every run's decisions land in the pull request artifact. `draft_reply` is always left untouched, because unknown pricing is never guessed.
 
 ## Run the tests
 
