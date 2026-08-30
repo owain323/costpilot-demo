@@ -22,7 +22,7 @@ anthropic_client = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY", "demo-key"))
 def classify_email(text: str) -> str:
     """Classify an email into a short label. Simple, bounded task."""
     resp = openai_client.chat.completions.create(
-        model="gpt-4o",
+        model="gpt-4o-mini",
         messages=[{"role": "user", "content": f"Classify this email: {text}"}],
         max_tokens=50,
     )
@@ -32,7 +32,7 @@ def classify_email(text: str) -> str:
 def summarize_meeting(notes: str) -> str:
     """Summarize meeting notes into a few bullets."""
     resp = anthropic_client.messages.create(
-        model="claude-sonnet-4-5",
+        model="claude-haiku-3-5",
         max_tokens=200,
         messages=[{"role": "user", "content": notes}],
     )
@@ -42,7 +42,7 @@ def summarize_meeting(notes: str) -> str:
 def extract_entities(text: str) -> str:
     """Extract named entities from a document."""
     resp = openai_client.chat.completions.create(
-        model="gpt-4o",
+        model="gpt-4o-mini",
         messages=[{"role": "user", "content": f"Extract entities: {text}"}],
         max_tokens=100,
     )
